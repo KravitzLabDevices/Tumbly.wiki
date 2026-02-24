@@ -4,6 +4,9 @@
 3. Search for "Tumbly"
 4. Click **Install**
 
+<img width="200" alt="image" src="https://github.com/user-attachments/assets/b980073e-310c-41cb-a829-7d9c3e1a2b51" />
+
+
 ## Usage
 5. Click Examples > Tumbly > Tumbly.ino
 6. Flash to your Tumbly!
