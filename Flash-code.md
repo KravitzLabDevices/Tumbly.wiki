@@ -1,42 +1,47 @@
-## How to flash your Tumbly
-1. Install the Arduino IDE and follow [Adafruit instructions](https://learn.adafruit.com/adafruit-feather-m0-express-designed-for-circuit-python-circuitpython/arduino-ide-setup) for configuring the M0 board
-2. Open Arduino IDE
-3. Click **Sketch** → **Include Library** → **Manage Libraries**
-4. Search for "Tumbly"
-5. Click **Install** to install the Tumbly Arduino library
+# Step 4: Flash the code
 
-<img width="200" alt="image" src="https://github.com/user-attachments/assets/b980073e-310c-41cb-a829-7d9c3e1a2b51" />
+## 4.1 Set up the Arduino IDE
+1. Install the [Arduino IDE](https://www.arduino.cc/en/software).
+2. Follow [Adafruit's instructions](https://learn.adafruit.com/adafruit-feather-m0-express-designed-for-circuit-python-circuitpython/arduino-ide-setup) to add support for the Feather M0 board.
 
+## 4.2 Install the Tumbly library
+1. In the Arduino IDE, click **Sketch → Include Library → Manage Libraries**.
+2. Search for **Tumbly**.
+3. Click **Install**. If it asks, also install the dependencies.
 
-## Usage
-5. Click Examples > Tumbly > Tumbly.ino
-6. Double-click the button on the M0 to enter boot loader mode. Connect via microUSB.
-7. Select "Adafruit Feather M0" in the Arduino IDE
-<img width="200" alt="image" src="https://github.com/user-attachments/assets/a0a9602e-b9f5-4bbb-a4bf-8c812cc7041d" />  
+<img width="200" alt="Tumbly in the Library Manager" src="https://github.com/user-attachments/assets/b980073e-310c-41cb-a829-7d9c3e1a2b51" />
 
-8. Click the arrow to flash your Tumbly!  
-<img width="40" alt="image" src="https://github.com/user-attachments/assets/c16998c5-c064-45a0-a1cc-0b1df94467e9" />  
-<p>
+## 4.3 Upload the sketch
+1. Open **File → Examples → Tumbly → Tumbly**.
+2. Plug the Feather into your computer with a micro-USB **data** cable.
+3. Double-click the reset button on the Feather to put it in bootloader mode.
+4. Under **Tools → Board**, select **Adafruit Feather M0**.
 
-      
+   <img width="200" alt="Board selection" src="https://github.com/user-attachments/assets/a0a9602e-b9f5-4bbb-a4bf-8c812cc7041d" />
+
+5. Click the **Upload** arrow.
+
+   <img width="40" alt="Upload button" src="https://github.com/user-attachments/assets/c16998c5-c064-45a0-a1cc-0b1df94467e9" />
+
+## The example sketch
+You can leave the sketch as it is. Task, schedule, device ID, and door positions can all be changed on the device (see [Step 6](Use-Tumbly)).
+
 ```cpp
 #include <Tumbly.h>
 
+// Task options: "TimedDoor", "FreeFeeding", or "Demo"
+String task = "TimedDoor";
+bool darkMode = false;   // true = turn off screen and LED after the task starts
+Tumbly tumbly(task, darkMode);
+
 void setup() {
-  // Optional: configure before begin()
-  // setDeviceId(1);
-  // setSleepTime(10);
-  // setDoorTimes(20, 4);   // Open 8pm, close 4am
-  // setDoorPositions(-10, 100);
-  
-  begin();
+  tumbly.begin();
 }
 
 void loop() {
-  ReadSensors();
-  TimedDoor();
-  LogData();
-  UpdateDisplay();
-  GoToSleep();
+  tumbly.run();
 }
 ```
+
+---
+[← Step 3: Assemble the electronics](Assemble-Electronics) | **Next →** [Step 5: Assemble Tumbly](Assemble-Tumbly)
